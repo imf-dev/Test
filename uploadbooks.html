@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>NU Dasmariñas - Learning Resource Portal </title>
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/logo.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <style>
+    .author-name-fields {
+    display: flex; 
+    gap: 15px; 
+}
+.author-name-fields .book-upload-form-control {
+    flex: 1; 
+}
+.publication-row {
+    display: flex;
+    gap: 15px;
+}
+.publication-row input[name="yearOfPublication"] {
+    flex: 0 0 30%; 
+    max-width: 30%; 
+}
+.publication-row input[name="publicationDetails"] {
+    flex: 1; 
+}
+.cover-call-row {
+    display: flex;
+    gap: 15px;
+}
+.cover-call-row .book-upload-form-control {
+    flex: 1; 
+}
+  </style>
+</head>
+
+<body class="portfolio-details-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto">
+      <img src="assets/img/logo.png" alt=""> 
+        <h1 class="sitename">NU Dasmariñas</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="admin.html" >Home</a></li>
+          <li><a href="transactions.html" >Transactions</a></li>
+          <li class="dropdown"><a href="books.html"><span>Books</span></a>
+            <li><a href="index.html">User View</a></li>
+          </li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+      <a class="cta-btn" href="borrowbooks.html" class="active">BORROW BOOKS</a>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title dark-background" data-aos="fade" style="background-image: url(assets/img/hero-bg.jpg); ">
+      <div class="container position-relative">
+        <h1>Upload Books</h1>
+        <p>National University - Dasmariñas</p>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="admin.html">Home</a></li>
+            <li class="current">Upload Books</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+
+<!-- Book Upload Form Start -->
+    <div class="book-upload-form-container">
+        <form id="uploadForm" enctype="multipart/form-data">
+            <!-- Book Information Section -->
+            <div class="book-upload-form-group">
+    <h4 class="book-upload-h4">Book's Information</h4>
+    <input name="bookTitle" type="text" class="book-upload-form-control" placeholder="Book Title" required>
+</div>
+
+<div class="book-upload-form-group">
+    <div class="author-name-fields"> <input name="authorFirstName" type="text" class="book-upload-form-control" placeholder="Author's First Name" required>
+        <input name="authorSurname" type="text" class="book-upload-form-control" placeholder="Author's Surname" required>
+    </div>
+</div>
+<div class="book-upload-form-group">
+    <input name="isbn" type="text" class="book-upload-form-control" placeholder="ISBN" required>
+</div>
+<div class="book-upload-form-group">
+    <div class="publication-row"> 
+        <input name="yearOfPublication" type="text" class="book-upload-form-control" placeholder="Year of Publication" required>
+        <input name="publicationDetails" type="text" class="book-upload-form-control" placeholder="Publication Details" required>
+    </div>
+</div>
+<div class="book-upload-form-group">
+    <input name="bookDescription" type="text" class="book-upload-form-control" placeholder="Book's Physical Description" required>
+</div>
+<div class="book-upload-form-group">
+    <select name="Collection_Code" class="book-upload-form-control" required>
+        <option value="" disabled selected>Select Collection</option>
+        <option value="Fiction">Fiction</option>
+        <option value="Non-fiction">Non-fiction</option>
+        <option value="Reference">Reference</option>
+    </select>
+</div>
+            <div class="book-upload-form-group">
+    <select name="Location_Code" class="book-upload-form-control" required>
+        <option value="" disabled selected>Select Location</option>
+        <option value="ABCOM">College Library - AB Communication</option>
+        <option value="ACC">College Library - Accountancy and Management Accounting</option>
+        <option value="ARCH">College Library - Architecture</option>
+        <option value="BSBA">College Library - Business Programs</option>
+        <option value="CIR">College Library - Circulation Section</option>
+        <option value="CE">College Library - Civil Engineering</option>
+        <option value="CPE">College Library - Computer Engineering</option>
+        <option value="CSIT">College Library - Computer Science and Information Technology</option>
+        <option value="FIC">College Library - Fiction</option>
+        <option value="FIL">College Library - Filipiniana</option>
+        <option value="PSY">College Library - Psychology</option>
+        <option value="REF">College Library - Reference</option>
+        <option value="THM">College Library - Tourism and Hospitality Management</option>
+        <option value="GE">General Education</option>
+        <option value="SHS FIC">SHS Library - Fiction</option>
+        <option value="SHS FIL">SHS Library - Filipiniana</option>
+        <option value="SHS GEN">SHS Library - General Collection</option>
+        <option value="SHS REF">SHS Library - Reference</option>
+    </select>
+</div>
+            <div class="book-upload-form-group">
+                <textarea name="description" class="book-upload-form-control" placeholder="Book Summary" rows="4" required></textarea>
+            </div>
+
+            <div class="book-upload-form-group">
+    <div class="cover-call-row"> <input name="bookCover" type="file" class="book-upload-form-control" accept="image/*" required>
+        <input name="callNumber" type="text" class="book-upload-form-control" placeholder="Call Number" required>
+    </div>
+</div>
+
+            <div class="book-upload-form-group">
+                <button class="book-upload-btn-submit" type="submit">Upload Book</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.getElementById("uploadForm").addEventListener("submit", function (e) {
+            e.preventDefault(); 
+
+            const formData = new FormData(this);
+            fetch("book_upload.php", { 
+                method: "POST",
+                body: formData
+            })
+            .then(response => {
+                if (!response.ok) {
+                    return response.text().then(text => { throw new Error(text) });
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    const successModal = new bootstrap.Modal(document.getElementById("successModal"));
+                    successModal.show();
+                    document.getElementById("uploadForm").reset();
+                } else {
+                    alert("Error: " + data.message);
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                alert("An error occurred while uploading the book: " + error.message);
+            });
+        });
+    });
+</script>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="successModalLabel">Upload Successful</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>The book has been successfully uploaded!</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="logo d-flex align-items-center">
+            <span class="sitename">NU Dasmariñas</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>Sampaloc 1 Bridge, SM Dasmarinas, Governor's Dr,</p>
+            <p>Dasmarinas City, 4114 Cavite</p>
+            <p class="mt-3"><strong>Phone:</strong> <span>+63 939-951-1561</span></p>
+            <p><strong>Email:</strong> <span>lrc@nu-dasmariñas.edu.ph</span></p>
+          </div>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Home</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">About us</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Services</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Terms of service</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Privacy policy</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Our Services</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Web Design</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Web Development</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Product Management</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Marketing</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Graphic Design</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12 footer-newsletter">
+          <h4>Our Newsletter</h4>
+          <p>Subscribe to our newsletter and receive the latest news about our products and services!</p>
+          <form action="forms/newsletter.php" method="post" class="php-email-form">
+            <div class="newsletter-form"><input type="email" name="email"><input type="submit" value="Subscribe"></div>
+            <div class="loading">Loading</div>
+            <div class="error-message"></div>
+            <div class="sent-message">Your subscription request has been sent. Thank you!</div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">NU - Dasmariñas</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        <!-- All the links in the footer should remain intact. -->
+        <!-- You can delete the links only if you've purchased the pro version. -->
+        <!-- Licensing information: https://bootstrapmade.com/license/ -->
+        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
+        Designed by <a href="https://bootstrapmade.com/">Irah Mae</a> Distributed by <a href=“https://www.facebook.com/NUDasmaPH/>NU Dasmariñas</a>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>NU Dasmariñas - Learning Resource Portal </title>
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/logo.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <style>
+    table.ttable {
+        width: 100%;
+        border-collapse: collapse;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(11, 3, 87, 0.2) !important;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    table.ttable tr {
+        transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    }
+    /* Column header styles */
+    table.ttable thead th {
+        background-color: #f3da4f;
+        font-weight: bold;
+        padding: 15px 12px;
+        text-align: left;
+        color: #333;
+        white-space: nowrap;
+
+        border-bottom: 2px solid rgba(11, 3, 87, 0.3) !important;
+        border-right: 1px solid rgba(11, 3, 87, 0.1) !important;
+    }
+    table.ttable thead th:last-child {
+        border-right: none !important;
+    }
+    table.ttable td {
+        padding: 12px;
+        text-align: left;
+        vertical-align: middle;
+
+        border-bottom: 1px solid rgba(11, 3, 87, 0.1) !important;
+        border-right: 1px solid rgba(11, 3, 87, 0.1) !important;
+    }
+    table.ttable tbody tr:nth-child(even) {
+        background-color: #ecf0fa;
+    }
+    table.ttable tbody tr:nth-child(odd) {
+        background-color: #fdfaec;
+    }
+    table.ttable td:last-child {
+        border-right: none !important;
+    }
+    table.ttable tr:hover {
+        cursor: pointer;
+        background-color: #d1e7ff;
+        transform: translateY(-3px); 
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); 
+        z-index: 1; 
+        position: relative;
+    }
+    table.ttable img {
+        width: 100px;
+        height: 150px;
+        object-fit: cover;
+        display: block;
+        border-radius: 4px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    #pagination {
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+    #page-numbers-container {
+        display: flex;
+        gap: 5px;
+    }
+    #pagination button:disabled {
+        color: #393757;
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+    #pagination button {
+        padding: 5px 10px;
+        background-color: #9fbfe2;
+        color: #04003f;
+        border: 1px solid #04003f;
+        cursor: pointer;
+        min-width: 30px;
+        text-align: center;
+        border-radius: 4px;
+    }
+    #pagination button:hover:not(:disabled) {
+        background-color: #0056b3;
+    }
+    .page-number-button {
+        /* Inherits general button styles */
+    }
+    .active-page {
+        background-color: #004085 !important;
+        color: white !important;
+        border-color: #004085 !important;
+        font-weight: bold;
+        cursor: default !important;
+    }
+    .available {
+        color: green;
+        font-weight: bold;
+    }
+    .borrowed {
+        color: red;
+        font-weight: bold;
+    }
+    .portfolio.section {
+        padding-top: 30px; 
+        padding-bottom: 5px; 
+    }
+    .search-container {
+        margin-top: 0;
+        margin-bottom: 0; 
+        padding: 0;
+    }
+    .search-box {
+        padding: 10px; 
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: center;
+    }
+    .search-box input,
+    .search-box button {
+        margin: 0;
+    }
+    .book-table-section {
+        margin-top: 0px !important; 
+        margin-bottom: 0px !important; 
+    }
+    .dropdown-menu .selected {
+      background-color: #f3da4f;
+      font-weight: bold;
+    }
+</style>
+</head>
+
+<body class="portfolio-details-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto">
+      <img src="assets/img/logo.png" alt=""> 
+        <h1 class="sitename">NU Dasmariñas</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li class="dropdown"><a href="user_books.html"><span>Books</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="#" id="all-books-filter">All</a></li>
+              <li class="dropdown"><a href="#" id="availability-dropdown-toggle"><span>Availability</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                <ul id="availability-dropdown-menu">
+                  <li><a href="#" data-filter-type="availability" data-filter-value="1">🟢 Available</a></li>
+                  <li><a href="#" data-filter-type="availability" data-filter-value="0">🔴 Borrowed</a></li>
+                </ul>
+              </li>
+              <li class="dropdown"><a href="#" id="collections-dropdown-toggle"><span>Collections</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                <ul id="collections-dropdown-menu">
+                  <li><a href="#" data-filter-type="collection" data-filter-value="1">Fiction</a></li>
+                  <li><a href="#" data-filter-type="collection" data-filter-value="2">Non-Fiction</a></li>
+                  <li><a href="#" data-filter-type="collection" data-filter-value="3">Reference</a></li>
+                </ul>
+              </li>
+              <li class="dropdown"><a href="#" id="locations-dropdown-toggle"><span>Locations</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                <ul id="locations-dropdown-menu">
+                  <li><a href="#" data-filter-type="location" data-filter-value="1">College Library - AB Communication</a></li>
+                  <li><a href="#" data-filter-type="location" data-filter-value="2">College Library - Accountancy and Management Accounting</a></li>
+                  <li><a href="#" data-filter-type="location" data-filter-value="3">College Library - Architecture</a></li>
+                  <li><a href="#" data-filter-type="location" data-filter-value="4">College Library - Business Programs</a></li>
+                  <li><a href="#" data-filter-type="location" data-filter-value="5">College Library - Circulation Section</a></li>
+                  <li><a href="#" data-filter-type="location" data-filter-value="6">College Library - Civil Engineering</a></li>
+                  <li><a href="#" data-filter-type="location" data-filter-value="7">College Library - Computer Engineering</a></li>
+                  <li><a href="#" data-filter-type="location" data-filter-value="8">College Library - Computer Science and Information Technology</a></li>
+                  <li><a href="#" data-filter-type="location" data-filter-value="9">College Library - Fiction</a></li>
+                  <li><a href="#" data-filter-type="location" data-filter-value="10">College Library - Filipiniana</a></li>
+                  <li><a href="#" data-filter-type="location" data-filter-value="11">College Library - Psychology</a></li>
+                  <li><a href="#" data-filter-type="location" data-filter-value="12">College Library - Reference</a></li>
+                  <li><a href="#" data-filter-type="location" data-filter-value="13">College Library - Tourism and Hospitality Management</a></li>
+                  <li><a href="#" data-filter-type="location" data-filter-value="14">General Education</a></li>
+                  <li><a href="#" data-filter-type="location" data-filter-value="15">SHS Library - Fiction</a></li>
+                  <li><a href="#" data-filter-type="location" data-filter-value="16">SHS Library - Filipiniana</a></li>
+                  <li><a href="#" data-filter-type="location" data-filter-value="17">SHS Library - General Collection</a></li>
+                  <li><a href="#" data-filter-type="location" data-filter-value="18">SHS Library - Reference</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title dark-background" data-aos="fade" style="background-image: url(assets/img/hero-bg.jpg); ">
+      <div class="container position-relative">
+        <h1>Books</h1>
+        <p>National University - Dasmariñas</p>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="admin.html">Home</a></li>
+            <li class="current">Books</li>
+          </ol>
+        </nav>  
+      </div>
+    </div><!-- End Page Title -->
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio section">
+
+      <div class="search-container">
+        <div class="search-box">
+          <input type="text" id="searchBookInput" placeholder="Search by title, author, or call number..." aria-label="Search for books">
+          <button id="searchButton">Search</button>
+        </div>
+      </div>
+
+    <script>
+        function borrowBook() {
+            const bookName = document.getElementById('searchBook').value;
+            if (bookName.trim()) {
+                alert(`You are borrowing the book: ${bookName}`);
+            } else {
+                alert('Please enter a book name.');
+            }
+        }
+    </script>
+
+    </section>```
+
+    <section class="book-table-section container my-4">
+      <div class="row justify-content-center">
+        <div class="col-12">
+          <div class="table-responsive">
+            <table id="book-list" class="ttable">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Title</th>
+                  <th>Author</th>
+                  <th>Literary Form</th>
+                  <th>Publication Details</th>
+                  <th>Call Number</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="row justify-content-center mt-3">
+        <div class="col-auto">
+          <div id="pagination">
+            <button id="prev-page">Previous</button>
+            <div id="page-numbers-container">
+            </div>
+            <button id="next-page">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <script>
+      let currentPage = 1;
+      const maxPageButtons = 5; 
+
+      let currentFilters = {
+        availability: null,
+        collection: null,
+        location: null,
+        searchTerm: null // New: To store the search query
+      };
+
+      // Function to load the books from the database with filters and search term
+      function loadBooks(page, filters = currentFilters) {
+        if (page < 1) page = 1;
+
+        let url = `filter_books.php?page=${page}`;
+
+        if (filters.searchTerm) {
+          url = `search_books.php?page=${page}&query=${encodeURIComponent(filters.searchTerm)}`;
+          if (filters.availability !== null) {
+            url += `&availability=${filters.availability}`;
+          }
+          if (filters.collection !== null) {
+            url += `&collection_id=${filters.collection}`;
+          }
+          if (filters.location !== null) {
+            url += `&location_id=${filters.location}`;
+          }
+        } else {
+          if (filters.availability !== null) {
+            url += `&availability=${filters.availability}`;
+          }
+          if (filters.collection !== null) {
+            url += `&collection_id=${filters.collection}`;
+          }
+          if (filters.location !== null) {
+            url += `&location_id=${filters.location}`;
+          }
+        }
+
+        fetch(url)
+          .then(response => {
+            if (!response.ok) {
+              throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+            return response.json();
+          })
+          .then(data => {
+            if (data.status === "Success") {
+              const books = data.books;
+              const totalPages = data.totalPages;
+              currentPage = page;
+              currentFilters = filters; 
+
+              const bookListTableBody = document.getElementById('book-list').getElementsByTagName('tbody')[0];
+              bookListTableBody.innerHTML = '';
+
+              books.forEach(book => {
+                const row = document.createElement('tr');
+                row.setAttribute('data-book-id', book.Book_ID); 
+
+                const imgCell = document.createElement('td');
+                const img = document.createElement('img');
+                img.src = 'data:image/jpeg;base64,' + book.Book_Image; 
+                imgCell.appendChild(img);
+                row.appendChild(imgCell);
+
+                const titleCell = document.createElement('td');
+                titleCell.textContent = book.Title;
+                row.appendChild(titleCell);
+
+                const authorCell = document.createElement('td');
+                authorCell.textContent = `${book.Author_FirstName} ${book.Author_Surname}`;
+                row.appendChild(authorCell);
+
+                const literaryFormCell = document.createElement('td');
+                literaryFormCell.textContent = book.Collection_Name; 
+                row.appendChild(literaryFormCell);
+
+                const pubDetailsCell = document.createElement('td');
+                pubDetailsCell.textContent = book.Publication_Details;
+                row.appendChild(pubDetailsCell);
+
+                const callNumberCell = document.createElement('td');
+                callNumberCell.textContent = book.Book_Code; 
+                row.appendChild(callNumberCell);
+
+                const statusCell = document.createElement('td');
+                statusCell.className = book.availability ? 'available' : 'borrowed';
+                statusCell.textContent = book.availability ? 'Available' : 'Borrowed';
+                row.appendChild(statusCell);
+
+                bookListTableBody.appendChild(row);
+              });
+
+              renderPaginationButtons(totalPages);
+
+              const rows = document.querySelectorAll('#book-list tbody tr');
+              rows.forEach(row => {
+                row.addEventListener('click', function() {
+                  const bookId = this.getAttribute('data-book-id');
+                  window.location.href = `book_details.html?Book_ID=${bookId}`;
+                });
+              });
+            } else {
+              console.error('Error loading books:', data.message);
+              document.getElementById('book-list').getElementsByTagName('tbody')[0].innerHTML = '<tr><td colspan="7" style="text-align: center;">No books found matching your criteria.</td></tr>';
+              renderPaginationButtons(0); 
+            }
+          })
+          .catch(error => {
+            console.error('Error fetching books:', error);
+            document.getElementById('book-list').getElementsByTagName('tbody')[0].innerHTML = '<tr><td colspan="7" style="text-align: center; color: red;">Error loading books. Please try again later.</td></tr>';
+            renderPaginationButtons(0);
+          });
+      }
+
+      function renderPaginationButtons(totalPages) {
+        const pageNumbersContainer = document.getElementById('page-numbers-container');
+        pageNumbersContainer.innerHTML = ''; 
+
+        let startPage = Math.max(1, currentPage - Math.floor(maxPageButtons / 2));
+        let endPage = Math.min(totalPages, startPage + maxPageButtons - 1);
+
+        if (endPage - startPage + 1 < maxPageButtons) {
+          startPage = Math.max(1, endPage - maxPageButtons + 1);
+        }
+
+        for (let i = startPage; i <= endPage; i++) {
+          const pageButton = document.createElement('button');
+          pageButton.textContent = i;
+          pageButton.classList.add('page-number-button'); 
+          if (i === currentPage) {
+            pageButton.classList.add('active-page'); 
+            pageButton.disabled = true; 
+          }
+          pageButton.addEventListener('click', () => loadBooks(i, currentFilters));
+          pageNumbersContainer.appendChild(pageButton);
+        }
+
+        document.getElementById('prev-page').disabled = currentPage === 1;
+        document.getElementById('next-page').disabled = currentPage === totalPages || totalPages === 0;
+      }
+
+
+      document.getElementById('prev-page').addEventListener('click', () => {
+        if (currentPage > 1) {
+          loadBooks(currentPage - 1, currentFilters); 
+        }
+      });
+
+      document.getElementById('next-page').addEventListener('click', () => {
+        loadBooks(currentPage + 1, currentFilters); 
+      });
+
+      function initializeFilterDropdowns() {
+        const filterLinks = document.querySelectorAll('#navmenu a[data-filter-type]');
+
+        filterLinks.forEach(link => {
+          link.addEventListener('click', function(event) {
+            const filterType = this.getAttribute('data-filter-type');
+            const filterValue = this.getAttribute('data-filter-value');
+            const dropdownToggle = this.closest('.dropdown').querySelector('span'); 
+
+            currentFilters.searchTerm = null;
+            document.getElementById('searchBookInput').value = ''; 
+
+            if (currentFilters[filterType] === filterValue) {
+              currentFilters[filterType] = null; 
+              if (filterType === 'availability') dropdownToggle.textContent = 'Availability';
+              if (filterType === 'collection') dropdownToggle.textContent = 'Collections';
+              if (filterType === 'location') dropdownToggle.textContent = 'Locations';
+              this.classList.remove('selected');
+            } else {
+              currentFilters[filterType] = filterValue;
+
+              let displayValue = this.textContent.trim();
+              if (filterType === 'availability') {
+                displayValue = displayValue.replace('🟢 ', '').replace('🔴 ', '');
+              }
+              dropdownToggle.textContent = displayValue;
+
+              const parentDropdownMenu = this.closest('ul');
+              if (parentDropdownMenu) {
+                parentDropdownMenu.querySelectorAll('a[data-filter-type="' + filterType + '"]').forEach(item => {
+                  item.classList.remove('selected');
+                });
+              }
+              this.classList.add('selected');
+            }
+
+            // Load books with the updated filters, starting from page 1
+            loadBooks(1, currentFilters);
+          });
+        });
+
+        document.getElementById('all-books-filter').addEventListener('click', function(event) {
+          event.preventDefault();
+          currentFilters = {
+            availability: null,
+            collection: null,
+            location: null,
+            searchTerm: null
+          };
+
+          document.getElementById('availability-dropdown-toggle').textContent = 'Availability';
+          document.getElementById('collections-dropdown-toggle').textContent = 'Collections';
+          document.getElementById('locations-dropdown-toggle').textContent = 'Locations';
+          document.getElementById('searchBookInput').value = ''; // Clear search bar
+
+          document.querySelectorAll('#navmenu a[data-filter-type]').forEach(link => {
+            link.classList.remove('selected');
+          });
+
+          // Load all books, starting from page 1
+          loadBooks(1, currentFilters);
+        });
+      }
+
+      // --- Search Functionality ---
+      function performSearch() {
+        const searchInput = document.getElementById('searchBookInput');
+        const query = searchInput.value.trim();
+        if (query === "") {
+          currentFilters = {
+            availability: null,
+            collection: null,
+            location: null,
+            searchTerm: null
+          };
+          document.getElementById('availability-dropdown-toggle').textContent = 'Availability';
+          document.getElementById('collections-dropdown-toggle').textContent = 'Collections';
+          document.getElementById('locations-dropdown-toggle').textContent = 'Locations';
+          document.querySelectorAll('#navmenu a[data-filter-type]').forEach(link => {
+            link.classList.remove('selected');
+          });
+        } else {
+          currentFilters = {
+            availability: null,
+            collection: null,
+            location: null,
+            searchTerm: query
+          };
+          document.getElementById('availability-dropdown-toggle').textContent = 'Availability';
+          document.getElementById('collections-dropdown-toggle').textContent = 'Collections';
+          document.getElementById('locations-dropdown-toggle').textContent = 'Locations';
+          document.querySelectorAll('#navmenu a[data-filter-type]').forEach(link => {
+            link.classList.remove('selected');
+          });
+        }
+
+        loadBooks(1, currentFilters);
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        loadBooks(currentPage);
+        initializeFilterDropdowns();
+
+        const searchButton = document.getElementById('searchButton');
+        if (searchButton) {
+          searchButton.addEventListener('click', performSearch);
+        }
+
+        const searchInput = document.getElementById('searchBookInput');
+        if (searchInput) {
+          searchInput.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+              event.preventDefault(); 
+              performSearch();
+            }
+          });
+        }
+      });
+    </script>
+
+
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="logo d-flex align-items-center">
+            <span class="sitename">NU Dasmariñas</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>Sampaloc 1 Bridge, SM Dasmarinas, Governor's Dr,</p>
+            <p>Dasmarinas City, 4114 Cavite</p>
+            <p class="mt-3"><strong>Phone:</strong> <span>+63 939-951-1561</span></p>
+            <p><strong>Email:</strong> <span>lrc@nu-dasmariñas.edu.ph</span></p>
+          </div>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Home</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">About us</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Services</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Terms of service</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Privacy policy</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Our Services</h4>
+          <ul>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Web Design</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Web Development</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Product Management</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Marketing</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="#">Graphic Design</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12 footer-newsletter">
+          <h4>Our Newsletter</h4>
+          <p>Subscribe to our newsletter and receive the latest news about our products and services!</p>
+          <form action="forms/newsletter.php" method="post" class="php-email-form">
+            <div class="newsletter-form"><input type="email" name="email"><input type="submit" value="Subscribe"></div>
+            <div class="loading">Loading</div>
+            <div class="error-message"></div>
+            <div class="sent-message">Your subscription request has been sent. Thank you!</div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">NU - Dasmariñas</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        <!-- All the links in the footer should remain intact. -->
+        <!-- You can delete the links only if you've purchased the pro version. -->
+        <!-- Licensing information: https://bootstrapmade.com/license/ -->
+        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
+        Designed by <a href="https://bootstrapmade.com/">Irah Mae</a> Distributed by <a href=“https://www.facebook.com/NUDasmaPH/>NU Dasmariñas</a>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>

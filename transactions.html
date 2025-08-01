@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>NU Dasmariñas - Learning Resource Portal </title>
+    <link rel="icon" type="image/png" href="assets/img/logo.png">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+
+    <link href="assets/img/logo.png" rel="icon">
+    <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,100;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+    <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+    <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+    <link href="assets/css/main.css" rel="stylesheet">
+</head>
+
+<body class="portfolio-details-page">
+
+    <header id="header" class="header d-flex align-items-center fixed-top">
+        <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+            <a href="index.html" class="logo d-flex align-items-center me-auto">
+                <img src="assets/img/logo.png" alt="">
+                <h1 class="sitename">NU Dasmariñas</h1>
+            </a>
+
+            <nav id="navmenu" class="navmenu">
+                <ul>
+                    <li><a href="admin.html">Home</a></li>
+                    <li><a href="transactions.html" class="active">Transactions</a></li>
+                    <li class="dropdown"><a href="books.html"><span>Books</span></a>
+                    <li><a href="index.html">User View</a></li>
+                    </li>
+                </ul>
+                <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+            </nav>
+            <a class="cta-btn" href="borrowbooks.html">BORROW BOOKS</a>
+
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="page-title dark-background" data-aos="fade" style="background-image: url(assets/img/hero-bg.jpg); ">
+            <div class="container position-relative">
+                <h1>Transactions</h1>
+                <p>National University - Dasmariñas</p>
+                <nav class="breadcrumbs">
+                    <ol>
+                        <li><a href="admin.html">Home</a></li>
+                        <li class="current">Transactions</li>
+                    </ol>
+                </nav>
+            </div>
+        </div><div class="container-fluid px-4 mt-5">
+            <div class="card shadow">
+                <div class="card-header" style="background-color: #2c3c82;">
+                    <h4 class="mb-0 text-white">Book Borrowing Transactions</h4>
+                </div>
+                <div class="card-body">
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" id="transactionSearch" placeholder="Search by Student ID, Name, Call Number, Status, etc.">
+                        <button class="btn btn-primary" type="button" id="searchButton" style="background-color: #2c3c82; border-color: #2c3c82;">Search</button>
+                    </div>
+
+                    <ul class="nav nav-tabs" id="transactionTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="all-tab" data-bs-toggle="tab" data-bs-target="#allTransactions" type="button" role="tab" aria-controls="allTransactions" aria-selected="true">All Transactions</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="borrowed-tab" data-bs-toggle="tab" data-bs-target="#borrowedTransactions" type="button" role="tab" aria-controls="borrowedTransactions" aria-selected="false">Borrowed Transactions</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="returned-tab" data-bs-toggle="tab" data-bs-target="#returnedTransactions" type="button" role="tab" aria-controls="returnedTransactions" aria-selected="false">Returned Transactions</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content pt-3" id="transactionTabsContent">
+                        <div class="tab-pane fade show active" id="allTransactions" role="tabpanel" aria-labelledby="all-tab">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover align-middle">
+                                    <thead style="background-color: #2c3c82;" class="text-white text-center">
+                                        <tr>
+                                            <th>Transaction ID</th>
+                                            <th>Student ID</th>
+                                            <th>Name</th>
+                                            <th>Course/Yr/Sec</th>
+                                            <th>Email</th>
+                                            <th>Call Number</th>
+                                            <th>Date Borrowed</th>
+                                            <th>Due Date</th>
+                                            <th>Return Date</th>
+                                            <th>Processed By</th>
+                                            <th>Remarks</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-center" id="allTransactionsTableBody">
+                                        </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="borrowedTransactions" role="tabpanel" aria-labelledby="borrowed-tab">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover align-middle">
+                                    <thead style="background-color: #2c3c82;" class="text-white text-center">
+                                        <tr>
+                                            <th>Transaction ID</th>
+                                            <th>Student ID</th>
+                                            <th>Name</th>
+                                            <th>Course/Yr/Sec</th>
+                                            <th>Email</th>
+                                            <th>Call Number</th>
+                                            <th>Date Borrowed</th>
+                                            <th>Due Date</th>
+                                            <th>Return Date</th>
+                                            <th>Processed By</th>
+                                            <th>Remarks</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-center" id="borrowedTransactionsTableBody">
+                                        </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="returnedTransactions" role="tabpanel" aria-labelledby="returned-tab">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover align-middle">
+                                    <thead style="background-color: #2c3c82;" class="text-white text-center">
+                                        <tr>
+                                            <th>Transaction ID</th>
+                                            <th>Student ID</th>
+                                            <th>Name</th>
+                                            <th>Course/Yr/Sec</th>
+                                            <th>Email</th>
+                                            <th>Call Number</th>
+                                            <th>Date Borrowed</th>
+                                            <th>Due Date</th>
+                                            <th>Return Date</th>
+                                            <th>Processed By</th>
+                                            <th>Remarks</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-center" id="returnedTransactionsTableBody">
+                                        </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="editTransactionModal" tabindex="-1" aria-labelledby="editTransactionModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header" style="background-color: #2c3c82;">
+                        <h5 class="modal-title text-white" id="editTransactionModalLabel">Transaction Details</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="editTransactionForm">
+                            <input type="hidden" id="modal-id">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="modal-student-id" class="form-label">Student ID</label>
+                                    <input type="text" class="form-control" id="modal-student-id" readonly>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="modal-name" class="form-label">Name</label>
+                                    <input type="text" class="form-control" id="modal-name" readonly>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="modal-course" class="form-label">Course/Yr/Sec</label>
+                                    <input type="text" class="form-control" id="modal-course" readonly>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="modal-email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="modal-email" readonly>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="modal-book-id" class="form-label">Call Number</label>
+                                    <input type="text" class="form-control" id="modal-book-id" readonly>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="modal-date-borrowed" class="form-label">Date Borrowed</label>
+                                    <input type="date" class="form-control" id="modal-date-borrowed" readonly>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="modal-due-date" class="form-label">Due Date</label>
+                                    <input type="date" class="form-control" id="modal-due-date" readonly>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="modal-return-date" class="form-label">Return Date</label>
+                                    <input type="date" class="form-control" id="modal-return-date">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="modal-processed-by" class="form-label">Processed By</label>
+                                    <input type="text" class="form-control" id="modal-processed-by" readonly>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="modal-remarks" class="form-label">Remarks</label>
+                                    <select class="form-select" id="modal-remarks">
+                                        <option value="NONE">NONE</option>
+                                        <option value="OVERDUE">OVERDUE</option>
+                                        <option value="DAMAGED">DAMAGED</option>
+                                        <option value="LOST">LOST</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="modal-status" class="form-label">Status</label>
+                                <select class="form-select" id="modal-status">
+                                    <option value="Borrowed">Borrowed</option>
+                                    <option value="Returned">Returned</option>
+                                </select>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" id="saveChangesBtn">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="footer" class="footer dark-background">
+        <div class="container footer-top">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-6 footer-about">
+                    <a href="index.html" class="logo d-flex align-items-center">
+                        <span class="sitename">NU Dasmariñas</span>
+                    </a>
+                    <div class="footer-contact pt-3">
+                        <p>Sampaloc 1 Bridge, SM Dasmarinas, Governor's Dr,</p>
+                        <p>Dasmarinas City, 4114 Cavite</p>
+                        <p class="mt-3"><strong>Phone:</strong> <span>+63 939-951-1561</span></p>
+                        <p><strong>Email:</strong> <span>lrc@nu-dasmariñas.edu.ph</span></p>
+                    </div>
+                    <div class="social-links d-flex mt-4">
+                        <a href=""><i class="bi bi-twitter-x"></i></a>
+                        <a href=""><i class="bi bi-facebook"></i></a>
+                        <a href=""><i class="bi bi-instagram"></i></a>
+                        <a href=""><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-3 footer-links">
+                    <h4>Useful Links</h4>
+                    <ul>
+                        <li><i class="bi bi-chevron-right"></i> <a href="#">Home</a></li>
+                        <li><i class="bi bi-chevron-right"></i> <a href="#">About us</a></li>
+                        <li><i class="bi bi-chevron-right"></i> <a href="#">Services</a></li>
+                        <li><i class="bi bi-chevron-right"></i> <a href="#">Terms of service</a></li>
+                        <li><i class="bi bi-chevron-right"></i> <a href="#">Privacy policy</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-3 footer-links">
+                    <h4>Our Services</h4>
+                    <ul>
+                        <li><i class="bi bi-chevron-right"></i> <a href="#">Web Design</a></li>
+                        <li><i class="bi bi-chevron-right"></i> <a href="#">Web Development</a></li>
+                        <li><i class="bi bi-chevron-right"></i> <a href="#">Product Management</a></li>
+                        <li><i class="bi bi-chevron-right"></i> <a href="#">Marketing</a></li>
+                        <li><i class="bi bi-chevron-right"></i> <a href="#">Graphic Design</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-12 footer-newsletter">
+                    <h4>Our Newsletter</h4>
+                    <p>Subscribe to our newsletter and receive the latest news about our products and services!</p>
+                    <form action="forms/newsletter.php" method="post" class="php-email-form">
+                        <div class="newsletter-form"><input type="email" name="email"><input type="submit" value="Subscribe"></div>
+                        <div class="loading">Loading</div>
+                        <div class="error-message"></div>
+                        <div class="sent-message">Your subscription request has been sent. Thank you!</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="container copyright text-center mt-4">
+            <p>© <span>Copyright</span> <strong class="px-1 sitename">NU - Dasmariñas</strong> <span>All Rights Reserved</span></p>
+            <div class="credits">
+                Designed by <a href="https://bootstrapmade.com/">Irah Mae</a> Distributed by <a href=“https://www.facebook.com/NUDasmaPH/>NU Dasmariñas</a>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+    <div id="preloader"></div>
+    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/vendor/php-email-form/validate.js"></script>
+    <script src="assets/vendor/aos/aos.js"></script>
+    <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+    <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+    <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+    <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const editTransactionModal = new bootstrap.Modal(document.getElementById('editTransactionModal'));
+            const allTransactionsTableBody = document.getElementById('allTransactionsTableBody');
+            const borrowedTransactionsTableBody = document.getElementById('borrowedTransactionsTableBody');
+            const returnedTransactionsTableBody = document.getElementById('returnedTransactionsTableBody');
+            const transactionSearchInput = document.getElementById('transactionSearch');
+            const searchButton = document.getElementById('searchButton');
+            const transactionTabs = document.getElementById('transactionTabs');
+
+            // Modal input elements
+            const modalId = document.getElementById('modal-id');
+            const modalStudentId = document.getElementById('modal-student-id');
+            const modalName = document.getElementById('modal-name');
+            const modalCourse = document.getElementById('modal-course');
+            const modalEmail = document.getElementById('modal-email');
+            const modalBookId = document.getElementById('modal-book-id'); 
+            const modalDateBorrowed = document.getElementById('modal-date-borrowed');
+            const modalDueDate = document.getElementById('modal-due-date');
+            const modalReturnDate = document.getElementById('modal-return-date');
+            const modalProcessedBy = document.getElementById('modal-processed-by');
+            const modalRemarks = document.getElementById('modal-remarks');
+            const modalStatus = document.getElementById('modal-status');
+            const saveChangesBtn = document.getElementById('saveChangesBtn');
+
+            const modalFormControls = document.querySelectorAll('#editTransactionForm input:not([type="hidden"]), #editTransactionForm select');
+            const modalTitle = document.getElementById('editTransactionModalLabel');
+
+
+            let allTransactionsData = []; 
+            let currentFilterStatus = 'all';
+
+            let originalReturnDate = '';
+            let originalRemarks = '';
+            let originalStatus = '';
+
+            // Function to fetch transactions from PHP
+            async function fetchTransactions() {
+                try {
+                    const response = await fetch('fetch_transactions.php');
+                    const result = await response.json();
+
+                    if (result.status === 'Success') {
+                        allTransactionsData = result.data; 
+                        console.log("Fetched transactions:", allTransactionsData); 
+                        filterAndDisplayTransactions(); 
+                    } else {
+                        console.error('Error fetching transactions:', result.message);
+                        alert('Failed to load transactions: ' + result.message);
+                    }
+                } catch (error) {
+                    console.error('Network or parsing error:', error);
+                    alert('An error occurred while connecting to the server.');
+                }
+            }
+
+            function renderTransactions(transactions, targetTableBody) {
+                targetTableBody.innerHTML = ''; 
+
+                if (transactions.length === 0) {
+                    targetTableBody.innerHTML = '<tr><td colspan="13">No transactions found.</td></tr>';
+                    return;
+                }
+
+                transactions.forEach(transaction => {
+                    const row = document.createElement('tr');
+                    Object.assign(row.dataset, {
+                        id: transaction.id,
+                        studentId: transaction.student_id,
+                        name: transaction.student_name,
+                        course: transaction.course_year_sec,
+                        email: transaction.email,
+                        bookId: transaction.book_id,
+                        dateBorrowed: transaction.date_borrowed,
+                        dueDate: transaction.due_date,
+                        returnDate: transaction.return_date || '',
+                        remarks: transaction.remarks,
+                        status: transaction.status
+                    });
+                    const statusClass = transaction.status === 'Borrowed' ? 'bg-warning text-dark' : 'bg-success';
+
+                    let actionButtonsHTML = '';
+                    if (transaction.status === 'Returned') {
+                        actionButtonsHTML = `
+                            <button class="btn btn-sm btn-info view-btn">View</button>
+                            <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                        `;
+                    } else {
+                        actionButtonsHTML = `
+                            <button class="btn btn-sm btn-primary edit-btn">Edit</button>
+                            <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                        `;
+                    }
+
+                    row.innerHTML = `
+                        <td>${transaction.id}</td>
+                        <td>${transaction.student_id}</td>
+                        <td>${transaction.student_name}</td>
+                        <td>${transaction.course_year_sec}</td>
+                        <td>${transaction.email}</td>
+                        <td>${transaction.book_id}</td>
+                        <td>${transaction.date_borrowed}</td>
+                        <td>${transaction.due_date}</td>
+                        <td>${transaction.return_date || ''}</td>
+                        <td>${transaction.processed_by}</td>
+                        <td>${transaction.remarks}</td>
+                        <td><span class="badge ${statusClass}">${transaction.status}</span></td>
+                        <td>${actionButtonsHTML}</td>
+                    `;
+                    targetTableBody.appendChild(row);
+                });
+            }
+
+            function filterAndDisplayTransactions() {
+                const searchTerm = transactionSearchInput.value.toLowerCase();
+                let filteredDataForTab = [];
+
+                if (currentFilterStatus === 'all') {
+                    filteredDataForTab = allTransactionsData;
+                } else if (currentFilterStatus === 'borrowed') {
+                    filteredDataForTab = allTransactionsData.filter(t => t.status === 'Borrowed');
+                } else if (currentFilterStatus === 'returned') {
+                    filteredDataForTab = allTransactionsData.filter(t => t.status === 'Returned');
+                }
+
+                const searchedData = filteredDataForTab.filter(transaction => {
+                    return (
+                        String(transaction.id).toLowerCase().includes(searchTerm) || 
+                        transaction.student_id.toLowerCase().includes(searchTerm) ||
+                        transaction.student_name.toLowerCase().includes(searchTerm) ||
+                        transaction.course_year_sec.toLowerCase().includes(searchTerm) ||
+                        transaction.email.toLowerCase().includes(searchTerm) ||
+                        transaction.book_id.toLowerCase().includes(searchTerm) || 
+                        transaction.processed_by.toLowerCase().includes(searchTerm) ||
+                        transaction.remarks.toLowerCase().includes(searchTerm) ||
+                        transaction.status.toLowerCase().includes(searchTerm) ||
+                        transaction.date_borrowed.toLowerCase().includes(searchTerm) ||
+                        transaction.due_date.toLowerCase().includes(searchTerm) ||
+                        (transaction.return_date && transaction.return_date.toLowerCase().includes(searchTerm))
+                    );
+                });
+
+                if (currentFilterStatus === 'all') {
+                    renderTransactions(searchedData, allTransactionsTableBody);
+                } else if (currentFilterStatus === 'borrowed') {
+                    renderTransactions(searchedData, borrowedTransactionsTableBody);
+                } else if (currentFilterStatus === 'returned') {
+                    renderTransactions(searchedData, returnedTransactionsTableBody);
+                }
+            }
+
+            transactionTabs.addEventListener('shown.bs.tab', function(event) {
+                const activeTabId = event.target.id;
+                if (activeTabId === 'all-tab') {
+                    currentFilterStatus = 'all';
+                } else if (activeTabId === 'borrowed-tab') {
+                    currentFilterStatus = 'borrowed';
+                } else if (activeTabId === 'returned-tab') {
+                    currentFilterStatus = 'returned';
+                }
+                filterAndDisplayTransactions(); 
+            });
+
+            transactionSearchInput.addEventListener('keyup', filterAndDisplayTransactions);
+            transactionSearchInput.addEventListener('change', filterAndDisplayTransactions);
+            searchButton.addEventListener('click', filterAndDisplayTransactions);
+
+            fetchTransactions();
+
+            function setModalEditable(isEditable) {
+                modalFormControls.forEach(control => {
+                    if (['modal-student-id', 'modal-name', 'modal-course', 'modal-email', 'modal-book-id', 'modal-date-borrowed', 'modal-due-date', 'modal-processed-by'].includes(control.id)) {
+                        control.readOnly = true;
+                        control.disabled = true;
+                    } else {
+                        control.readOnly = !isEditable;
+                        control.disabled = !isEditable; 
+                    }
+                });
+                saveChangesBtn.style.display = isEditable ? 'block' : 'none'; 
+                modalTitle.textContent = isEditable ? 'Edit Transaction Details' : 'View Transaction Details';
+            }
+
+            document.addEventListener('click', async function(event) {
+                if (event.target.classList.contains('edit-btn')) {
+                    const row = event.target.closest('tr');
+                    modalId.value = row.dataset.id;
+                    modalStudentId.value = row.dataset.studentId;
+                    modalName.value = row.dataset.name;
+                    modalCourse.value = row.dataset.course;
+                    modalEmail.value = row.dataset.email;
+                    modalBookId.value = row.dataset.bookId;
+                    modalDateBorrowed.value = row.dataset.dateBorrowed;
+                    modalDueDate.value = row.dataset.dueDate;
+                    modalReturnDate.value = row.dataset.returnDate;
+                    modalProcessedBy.value = row.dataset.processedBy;
+                    modalRemarks.value = row.dataset.remarks;
+                    modalStatus.value = row.dataset.status;
+
+                    originalReturnDate = modalReturnDate.value;
+                    originalRemarks = modalRemarks.value;
+                    originalStatus = modalStatus.value;
+
+                    setModalEditable(true); 
+                    editTransactionModal.show();
+                } else if (event.target.classList.contains('view-btn')) {
+                    const row = event.target.closest('tr');
+                    modalId.value = row.dataset.id;
+                    modalStudentId.value = row.dataset.studentId;
+                    modalName.value = row.dataset.name;
+                    modalCourse.value = row.dataset.course;
+                    modalEmail.value = row.dataset.email;
+                    modalBookId.value = row.dataset.bookId;
+                    modalDateBorrowed.value = row.dataset.dateBorrowed;
+                    modalDueDate.value = row.dataset.dueDate;
+                    modalReturnDate.value = row.dataset.returnDate;
+                    modalProcessedBy.value = row.dataset.processedBy;
+                    modalRemarks.value = row.dataset.remarks;
+                    modalStatus.value = row.dataset.status;
+
+                    setModalEditable(false); 
+                    editTransactionModal.show();
+                }
+                else if (event.target.classList.contains('delete-btn')) {
+                    const row = event.target.closest('tr');
+                    const transactionIdToDelete = row.dataset.id;
+                    const bookCodeToDelete = row.dataset.bookId; 
+
+                    const confirmation = confirm(
+                        `Are you sure you want to delete Transaction ID: ${transactionIdToDelete}?\n\n` +
+                        `This action is irreversible and cannot be undone.`
+                    );
+
+                    if (confirmation) {
+                        try {
+                            const response = await fetch('delete_transaction.php', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json'
+                                },
+                                body: JSON.stringify({
+                                    transaction_id: transactionIdToDelete,
+                                    book_code: bookCodeToDelete 
+                                })
+                            });
+
+                            const result = await response.json();
+
+                            if (result.status === 'Success') {
+                                alert('Transaction deleted successfully!');
+                                fetchTransactions(); 
+                            } else {
+                                alert('Error deleting transaction: ' + result.message);
+                                console.error('Server error:', result.message);
+                            }
+                        } catch (error) {
+                            console.error('Network or communication error:', error);
+                            alert('An error occurred while communicating with the server.');
+                        }
+                    }
+                }
+            });
+            saveChangesBtn.addEventListener('click', async function() {
+                const transactionId = modalId.value;
+                const newReturnDate = modalReturnDate.value;
+                const newRemarks = modalRemarks.value;
+                const newStatus = modalStatus.value;
+                const bookCode = modalBookId.value; 
+
+                const hasChanges = (newReturnDate !== originalReturnDate ||
+                                    newRemarks !== originalRemarks ||
+                                    newStatus !== originalStatus);
+
+                if (!hasChanges) {
+                    alert('You did not change anything.');
+                    return; 
+                }
+
+                const today = new Date();
+                today.setHours(0, 0, 0, 0); 
+
+                const returnDateObj = newReturnDate ? new Date(newReturnDate) : null;
+                if (returnDateObj) {
+                    returnDateObj.setHours(0, 0, 0, 0);
+                }
+
+                const dateBorrowedObj = new Date(modalDateBorrowed.value);
+                dateBorrowedObj.setHours(0, 0, 0, 0);
+
+                if (returnDateObj && returnDateObj > today) {
+                    alert('Return Date cannot be a future date.');
+                    return;
+                }
+                if (returnDateObj && returnDateObj < dateBorrowedObj) {
+                    alert('Return Date cannot be earlier than the Date Borrowed.');
+                    return;
+                }
+                if (newReturnDate && newStatus !== 'Returned') {
+                    alert('If a Return Date is entered, the Status must be "Returned".');
+                    return;
+                }
+                if (newStatus === 'Returned') {
+                    if (!newReturnDate || (returnDateObj && returnDateObj > today)) {
+                        alert('If Status is "Returned", a valid Return Date (not empty or future) must be provided.');
+                        return;
+                    }
+                }
+
+                const confirmation = confirm('Are you sure you want to save these changes?');
+                if (!confirmation) {
+                    return; 
+                }
+
+                const dataToSend = {
+                    transaction_id: transactionId,
+                    return_date: newReturnDate,
+                    remarks: newRemarks,
+                    status: newStatus,
+                    book_code: bookCode 
+                };
+
+                try {
+                    const response = await fetch('update_transaction.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(dataToSend)
+                    });
+
+                    const result = await response.json();
+
+                    if (result.status === 'Success') {
+                        alert('Transaction updated successfully!');
+                        editTransactionModal.hide(); 
+                        fetchTransactions(); 
+                    } else {
+                        alert('Error updating transaction: ' + result.message);
+                        console.error('Server error:', result.message);
+                    }
+                } catch (error) {
+                    console.error('Network or communication error:', error);
+                    alert('An error occurred while communicating with the server.');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

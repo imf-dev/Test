@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Details</title>
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/style_user_books.css" />
+</head>
+<body>
+  <header>
+    <img src="assets/img/logo.png" alt="NU Dasmariñas Logo">
+    <h1>NU Dasmariñas</h1>
+  </header>
+
+  <main class="book-container">
+    <section class="book-details">
+      <div class="book-image">
+        <img id="book-cover-image" src="book-cover-placeholder.png" alt="Book Cover Image" />
+      </div>
+      <div class="book-info">
+        <h2 id="book-title"></h2>
+        <p class="author" id="book-author"></p><br>
+        <p><strong>Publication details:</strong> <span id="publication-details"></span></p><br>
+        <p><strong>Description:</strong> <span id="book-description"></span></p><br>
+        <p><strong>ISBN:</strong> <span id="book-isbn"></span></p><br>
+        <p><strong>Genre/Form:</strong> <span id="book-genre"></span></p>
+      </div>
+    </section>
+
+    <section class="summary">
+      <h3>Summary:</h3>
+      <p id="book-summary"></p>
+    </section>
+
+    <section class="library-info">
+      <table>
+        <thead>
+          <tr>
+            <th>Item type</th>
+            <th>Current library</th>
+            <th>Collection</th>
+            <th>Call number</th>
+            <th>Copy number</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>📖 Books</td>
+            <td id="current-library"></td>
+            <td id="table-collection"></td>
+            <td id="call-number"></td>
+            <td>c.1</td>
+            <td class="status" id="book-status"></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const bookId = urlParams.get('Book_ID');
+
+      if (bookId) {
+        fetchBookDetails(bookId);
+      } else {
+        alert('No Book ID found in the URL. Please go back to the book list.');
+        // Optionally redirect back to the book list page
+        // window.location.href = 'user_books.html';
+      }
+
+      async function fetchBookDetails(id) {
+        try {
+          const response = await fetch(`get_book_details.php?Book_ID=${id}`);
+          const data = await response.json();
+
+          if (data.status === 'success' && data.book) {
+            const book = data.book;
+            document.getElementById('book-cover-image').src = book.Book_Image || 'book-cover-placeholder.png'; 
+            document.getElementById('book-title').textContent = book.Title;
+            document.getElementById('book-author').textContent = `By ${book.Author_FirstName} ${book.Author_Surname}`;
+            document.getElementById('publication-details').textContent = book.Publication_Details;
+            document.getElementById('book-description').textContent = book.Book_Description;
+            document.getElementById('book-isbn').textContent = book.ISBN;
+            document.getElementById('book-genre').textContent = book.Collection_Name;
+
+            document.getElementById('book-summary').textContent = book.Book_Summary;
+
+            document.getElementById('current-library').innerHTML = `National University Dasmariñas<br><small>${book.Location_Name}</small>`;
+            document.getElementById('table-collection').textContent = book.Collection_Name;
+            document.getElementById('call-number').textContent = book.Book_Code; 
+
+            const bookStatus = document.getElementById('book-status');
+            if (book.availability) {
+              bookStatus.textContent = 'Available';
+              bookStatus.classList.add('available');
+              bookStatus.classList.remove('borrowed');
+            } else {
+              bookStatus.textContent = 'Borrowed';
+              bookStatus.classList.add('borrowed');
+              bookStatus.classList.remove('available');
+            }
+
+          } else {
+            console.error('Error fetching book details:', data.message);
+            alert('Could not load book details. ' + (data.message || 'An error occurred.'));
+          }
+        } catch (error) {
+          console.error('Network or parsing error:', error);
+          alert('An error occurred while connecting to the server. Please try again.');
+        }
+      }
+
+      const header = document.querySelector('header');
+      const logo = header.querySelector('img');
+      const h1 = header.querySelector('h1');
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 0) {
+          header.style.backgroundColor = 'rgba(0, 43, 127, 0.7)'; 
+          header.style.backgroundImage = 'none'; 
+        } else { 
+          header.style.backgroundColor = '#002b7f';
+          header.style.backgroundImage = 'none'; 
+        }
+      });
+
+    });
+  </script>
+</body>
+</html>

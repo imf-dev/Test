@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Details</title>
+    <link rel="icon" type="image/png" href="assets/img/logo.png">
+    <link rel="stylesheet" href="assets/css/style_user_books.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</head>
+<body>
+    <header>
+        <img src="assets/img/logo.png" alt="NU Dasmariñas Logo">
+        <h1><b>NU Dasmariñas</b></h1>
+    </header>
+
+    <main class="book-container">
+        <section class="book-details">
+            <div class="book-image">
+                <img id="book-cover-image" src="book-cover-placeholder.png" alt="Book Cover Image" />
+            </div>
+            <div class="book-info">
+                <h2 id="book-title"></h2>
+                <p class="author" id="book-author"></p><br>
+                <p><strong>Publication details:</strong> <span id="publication-details"></span></p>
+                <p><strong>Description:</strong> <span id="book-description"></span></p>
+                <p><strong>ISBN:</strong> <span id="book-isbn"></span></p>
+                <p><strong>Genre/Form:</strong> <span id="book-genre"></span></p>
+            </div>
+        </section>
+
+        <section class="summary">
+            <h3>Summary:</h3>
+            <p id="book-summary"></p>
+        </section>
+
+        <section class="library-info">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item type</th>
+                        <th>Current library</th>
+                        <th>Collection</th>
+                        <th>Call number</th>
+                        <th>Copy number</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>📖 Books</td>
+                        <td id="current-library"></td>
+                        <td id="table-collection"></td>
+                        <td id="call-number"></td>
+                        <td>c.1</td>
+                        <td class="status" id="book-status"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <div class="d-flex justify-content-end mt-4">
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#DeleteBook" style="background-color: #b12727; color: #ffffff; margin-right: 5px;">Delete Book</button>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editBookModal" style="background-color: #f8dc3a; color: #2c3c82;">Edit Book Details</button>
+        </div>
+
+    </main>
+
+    <div class="modal fade" id="editBookModal" tabindex="-1" aria-labelledby="editBookModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: #2c3c82;">
+                    <h5 class="modal-title text-white" id="editBookModalLabel">Edit Book Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editBookForm">
+                        <input type="hidden" id="edit-book-id" name="bookId">
+                        <div class="mb-3">
+                            <label for="edit-book-cover" class="form-label">Book Cover Image</label>
+                            <input type="file" class="form-control" id="edit-book-cover" name="book_image" accept="image/*">
+                            <small class="form-text text-muted">Upload a new image to change the book cover.</small>
+                            <div class="mt-2 text-center">
+                                <img id="edit-book-cover-preview" src="book-cover-placeholder.png" alt="Current Book Cover" style="max-width: 150px; height: auto; border: 1px solid #ddd;" />
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="edit-title" class="form-label">Title</label>
+                            <input type="text" class="form-control" id="edit-title" name="title">
+                        </div>
+                        <div class="row">
+                            <label class="form-label">Author</label>
+                            <div class="col-md-6 mb-3">
+                                <input type="text" class="form-control" id="edit-author-firstname" name="authorFirstName">
+                                <label for="edit-author-firstname" class="form-label" style="color: #838383; font-size: small;">First name</label>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <input type="text" class="form-control" id="edit-author-surname" name="authorSurname">
+                                <label for="edit-author-surname" class="form-label" style="color: #838383; font-size: small;">Last name</label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="edit-year-publication" class="form-label">Year of Publication</label>
+                            <input type="text" class="form-control" id="edit-year-publication" name="yearOfPublication">
+                        </div>
+                        <div class="mb-3">
+                            <label for="edit-publication" class="form-label">Publication Details</label>
+                            <input type="text" class="form-control" id="edit-publication" name="publicationDetails">
+                        </div>
+                        <div class="mb-3">
+                            <label for="edit-description" class="form-label">Physical Description</label>
+                            <textarea class="form-control" id="edit-description" name="bookDescription" rows="3"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="edit-isbn" class="form-label">ISBN</label>
+                            <input type="text" class="form-control" id="edit-isbn" name="isbn">
+                        </div>
+                        <div class="mb-3">
+                            <label for="edit-summary" class="form-label">Summary</label>
+                            <textarea class="form-control" id="edit-summary" name="bookSummary" rows="3"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="edit-collection" class="form-label">Collection</label>
+                            <select class="form-select" id="edit-collection" name="collection">
+                                <option value="">Select Collection</option>
+                                <option value="Fiction">Fiction</option>
+                                <option value="Non-fiction">Non-fiction</option>
+                                <option value="Reference">Reference</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="edit-library" class="form-label">Current Library</label>
+                            <select class="form-select" id="edit-library" name="location">
+                                <option value="">Select a Library</option>
+                                <option value="ABCOM">College Library - AB Communication</option>
+                                <option value="ACC">College Library - Accountancy and Management Accounting</option>
+                                <option value="ARCH">College Library - Architecture</option>
+                                <option value="BSBA">College Library - Business Programs</option>
+                                <option value="CIR">College Library - Circulation Section</option>
+                                <option value="CE">College Library - Civil Engineering</option>
+                                <option value="CPE">College Library - Computer Engineering</option>
+                                <option value="CSIT">College Library - Computer Science and Information Technology</option>
+                                <option value="FIC">College Library - Fiction</option>
+                                <option value="FIL">College Library - Filipiniana</option>
+                                <option value="PSY">College Library - Psychology</option>
+                                <option value="REF">College Library - Reference</option>
+                                <option value="THM">College Library - Tourism and Hospitality Management</option>
+                                <option value="GE">General Education</option>
+                                <option value="SHS FIC">SHS Library - Fiction</option>
+                                <option value="SHS FIL">SHS Library - Filipiniana</option>
+                                <option value="SHS GEN">SHS Library - General Collection</option>
+                                <option value="SHS REF">SHS Library - Reference</option>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="edit-callnumber" class="form-label">Call Number</label>
+                                <input type="text" class="form-control" id="edit-callnumber" name="callNumber">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" for="edit-status-toggle">Status</label>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="edit-status-toggle" role="switch" name="availability">
+                                    <label class="form-check-label" for="edit-status-toggle" id="edit-status-label">Available</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    <div class="text-left mt-4">
+                        <button type="button" class="btn btn-primary" id="saveBookChangesBtn" style="background-color: #f8dc3a; color: #2c3c82;">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="DeleteBook" tabindex="-1" aria-labelledby="deleteBookModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deleteBookModalLabel">Confirm Delete</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Are you sure you want to delete this book? This action cannot be undone.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const bookId = urlParams.get('Book_ID');
+        let initialBookDetails = {}; 
+
+        if (bookId) {
+            fetchBookDetails(bookId);
+        } else {
+            alert('No Book ID found in the URL. Please go back to the book list.');
+            window.location.href = 'Books.html'; 
+        }
+
+        async function fetchBookDetails(id) {
+            try {
+                const response = await fetch(`get_book_details.php?Book_ID=${id}`);
+                const data = await response.json();
+
+                if (data.status === 'success' && data.book) {
+                    const book = data.book;
+                    initialBookDetails = {
+                        Book_ID: book.Book_ID,
+                        Title: book.Title,
+                        Author_FirstName: book.Author_FirstName,
+                        Author_Surname: book.Author_Surname,
+                        Year_of_Publication: book.Year_of_Publication,
+                        Publication_Details: book.Publication_Details,
+                        Book_Description: book.Book_Description,
+                        ISBN: book.ISBN,
+                        Collection_Name: book.Collection_Name, 
+                        Book_Summary: book.Book_Summary,
+                        Location_Name: book.Location_Name,
+                        Book_Code: book.Book_Code, 
+                        availability: book.availability
+                    };
+
+                    document.getElementById('book-cover-image').src = book.Book_Image || 'book-cover-placeholder.png';
+                    document.getElementById('book-title').textContent = book.Title;
+                    document.getElementById('book-author').textContent = `By ${book.Author_FirstName} ${book.Author_Surname}`;
+                    document.getElementById('publication-details').textContent = book.Publication_Details;
+                    document.getElementById('book-description').textContent = book.Book_Description;
+                    document.getElementById('book-isbn').textContent = book.ISBN;
+                    document.getElementById('book-genre').textContent = book.Collection_Name; 
+
+                    document.getElementById('book-summary').textContent = book.Book_Summary;
+
+                    document.getElementById('current-library').innerHTML = `National University Dasmariñas<br><small>${book.Location_Name}</small>`;
+                    document.getElementById('table-collection').textContent = book.Collection_Name;
+                    document.getElementById('call-number').textContent = book.Book_Code;
+
+                    const bookStatus = document.getElementById('book-status');
+                    if (book.availability) {
+                        bookStatus.textContent = 'Available';
+                        bookStatus.classList.add('available');
+                        bookStatus.classList.remove('borrowed');
+                    } else {
+                        bookStatus.textContent = 'Borrowed';
+                        bookStatus.classList.add('borrowed');
+                        bookStatus.classList.remove('available');
+                    }
+
+                } else {
+                    console.error('Error fetching book details:', data.message);
+                    alert('Could not load book details. ' + (data.message || 'An error occurred.'));
+                    window.location.href = 'Books.html'; 
+                }
+            } catch (error) {
+                console.error('Network or parsing error:', error);
+                alert('An error occurred while connecting to the server. Please try again.');
+                window.location.href = 'Books.html';
+            }
+        }
+
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 0) {
+                header.style.backgroundColor = 'rgba(0, 43, 127, 0.7)';
+                header.style.backgroundImage = 'none';
+            } else {
+                header.style.backgroundColor = '#002b7f';
+                header.style.backgroundImage = 'none';
+            }
+        });
+
+        const editStatusToggle = document.getElementById('edit-status-toggle');
+        const editStatusLabel = document.getElementById('edit-status-label');
+
+        editStatusToggle.addEventListener('change', () => {
+            if (editStatusToggle.checked) {
+                editStatusLabel.textContent = 'Available';
+                editStatusLabel.style.color = 'green';
+            } else {
+                editStatusLabel.textContent = 'Borrowed';
+                editStatusLabel.style.color = 'red';
+            }
+        });
+
+        document.getElementById('editBookModal').addEventListener('show.bs.modal', () => {
+            document.getElementById('edit-book-id').value = initialBookDetails.Book_ID;
+            document.getElementById('edit-book-cover-preview').src = document.getElementById('book-cover-image').src || 'book-cover-placeholder.png';
+            document.getElementById('edit-title').value = initialBookDetails.Title;
+            document.getElementById('edit-author-firstname').value = initialBookDetails.Author_FirstName;
+            document.getElementById('edit-author-surname').value = initialBookDetails.Author_Surname;
+            document.getElementById('edit-year-publication').value = initialBookDetails.Year_of_Publication;
+            document.getElementById('edit-publication').value = initialBookDetails.Publication_Details;
+            document.getElementById('edit-description').value = initialBookDetails.Book_Description;
+            document.getElementById('edit-isbn').value = initialBookDetails.ISBN;
+            
+            document.getElementById('edit-collection').value = initialBookDetails.Collection_Name;
+            
+            document.getElementById('edit-summary').value = initialBookDetails.Book_Summary;
+            
+            const locationSelect = document.getElementById('edit-library');
+            let locationCodeToMatch = initialBookDetails.Location_Name;
+            let foundLocationOption = false;
+            for(let i = 0; i < locationSelect.options.length; i++) {
+                if (locationSelect.options[i].textContent.includes(locationCodeToMatch)) {
+                    locationSelect.value = locationSelect.options[i].value;
+                    foundLocationOption = true;
+                    break;
+                }
+            }
+            if (!foundLocationOption) {
+                locationSelect.value = '';
+            }
+
+            document.getElementById('edit-callnumber').value = initialBookDetails.Book_Code;
+
+            editStatusToggle.checked = initialBookDetails.availability;
+            if (initialBookDetails.availability) {
+                editStatusLabel.textContent = 'Available';
+                editStatusLabel.style.color = 'green';
+            } else {
+                editStatusLabel.textContent = 'Borrowed';
+                editStatusLabel.style.color = 'red';
+            }
+
+            document.getElementById('edit-book-cover').value = '';
+        });
+
+        document.getElementById('edit-book-cover').addEventListener('change', function (event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('edit-book-cover-preview').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            } else {
+                document.getElementById('edit-book-cover-preview').src = document.getElementById('book-cover-image').src || 'book-cover-placeholder.png';
+            }
+        });
+
+        document.getElementById('saveBookChangesBtn').addEventListener('click', async () => {
+            const bookId = document.getElementById('edit-book-id').value;
+
+            const currentEditedDetails = {
+                Book_ID: bookId,
+                Title: document.getElementById('edit-title').value,
+                Author_FirstName: document.getElementById('edit-author-firstname').value,
+                Author_Surname: document.getElementById('edit-author-surname').value,
+                Year_of_Publication: document.getElementById('edit-year-publication').value,
+                Publication_Details: document.getElementById('edit-publication').value,
+                Book_Description: document.getElementById('edit-description').value,
+                ISBN: document.getElementById('edit-isbn').value,
+                Collection_Name: document.getElementById('edit-collection').value, 
+                Book_Summary: document.getElementById('edit-summary').value,
+                Location_Name: document.getElementById('edit-library').options[document.getElementById('edit-library').selectedIndex].text.split('<')[0].trim(),
+                Book_Code: document.getElementById('edit-callnumber').value,
+                availability: editStatusToggle.checked ? 1 : 0
+            };
+
+            const bookCoverFile = document.getElementById('edit-book-cover').files[0];
+
+            let changesMade = false;
+            for (const key in initialBookDetails) {
+                if (key === 'Book_ID') continue;
+
+                if (key === 'Location_Name') {
+                    const initialLocationText = initialBookDetails[key];
+                    const currentSelectedLocationText = currentEditedDetails[key];
+                    if (initialLocationText !== currentSelectedLocationText) {
+                        changesMade = true;
+                        break;
+                    }
+                } else if (key === 'Book_Code') {
+                    if (initialBookDetails[key] !== currentEditedDetails[key]) {
+                        changesMade = true;
+                        break;
+                    }
+                }
+                else if (key === 'availability') {
+                    if (!!initialBookDetails[key] !== !!currentEditedDetails[key]) {
+                        changesMade = true;
+                        break;
+                    }
+                }
+                else if (key === 'Year_of_Publication') {
+                    if (parseInt(initialBookDetails[key]) !== parseInt(currentEditedDetails[key])) {
+                         changesMade = true;
+                         break;
+                    }
+                }
+                else if (initialBookDetails[key] !== currentEditedDetails[key]) {
+                    changesMade = true;
+                    break;
+                }
+            }
+
+            if (!changesMade && !bookCoverFile) {
+                alert("You haven't changed anything.");
+                return;
+            }
+
+            const confirmSave = confirm("Are you sure you want to save these changes?");
+            if (!confirmSave) {
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('bookId', bookId);
+            formData.append('title', currentEditedDetails.Title);
+            formData.append('authorFirstName', currentEditedDetails.Author_FirstName);
+            formData.append('authorSurname', currentEditedDetails.Author_Surname);
+            formData.append('yearOfPublication', currentEditedDetails.Year_of_Publication);
+            formData.append('publicationDetails', currentEditedDetails.Publication_Details);
+            formData.append('bookDescription', currentEditedDetails.Book_Description);
+            formData.append('isbn', currentEditedDetails.ISBN);
+            formData.append('collectionName', currentEditedDetails.Collection_Name); // Now sends Collection_Name for both
+            formData.append('bookSummary', currentEditedDetails.Book_Summary);
+            formData.append('locationCode', document.getElementById('edit-library').value);
+            formData.append('callNumber', currentEditedDetails.Book_Code);
+            formData.append('availability', currentEditedDetails.availability);
+
+            if (bookCoverFile) {
+                formData.append('book_image', bookCoverFile);
+            }
+
+            try {
+                const response = await fetch('update_book_details.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    alert('Changes Saved!');
+                    document.getElementById('book-title').textContent = currentEditedDetails.Title;
+                    document.getElementById('book-author').textContent = `By ${currentEditedDetails.Author_FirstName} ${currentEditedDetails.Author_Surname}`;
+                    document.getElementById('publication-details').textContent = currentEditedDetails.Publication_Details;
+                    document.getElementById('book-description').textContent = currentEditedDetails.Book_Description;
+                    document.getElementById('book-isbn').textContent = currentEditedDetails.ISBN;
+                    document.getElementById('book-genre').textContent = currentEditedDetails.Collection_Name; // Still populate genre with collection
+                    document.getElementById('book-summary').textContent = currentEditedDetails.Book_Summary;
+                    
+                    const selectedLocationOption = document.getElementById('edit-library').options[document.getElementById('edit-library').selectedIndex];
+                    document.getElementById('current-library').innerHTML = `National University Dasmariñas<br><small>${selectedLocationOption.textContent}</small>`;
+                    
+                    document.getElementById('table-collection').textContent = currentEditedDetails.Collection_Name;
+                    document.getElementById('call-number').textContent = currentEditedDetails.Book_Code;
+
+                    const statusElem = document.getElementById('book-status');
+                    if (currentEditedDetails.availability) {
+                        statusElem.textContent = 'Available';
+                        statusElem.classList.add('available');
+                        statusElem.classList.remove('borrowed');
+                    } else {
+                        statusElem.textContent = 'Borrowed';
+                        statusElem.classList.add('borrowed');
+                        statusElem.classList.remove('available');
+                    }
+
+                    if (result.image_path) {
+                        document.getElementById('book-cover-image').src = result.image_path;
+                    } else if (bookCoverFile) {
+                        document.getElementById('book-cover-image').src = URL.createObjectURL(bookCoverFile);
+                    }
+
+                    await fetchBookDetails(bookId);
+
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('editBookModal'));
+                    modal.hide();
+
+                } else {
+                    alert('Error updating book details: ' + (result.message || 'Unknown error.'));
+                }
+            } catch (error) {
+                console.error('Error saving changes:', error);
+                alert('An error occurred while saving changes. Please try again.');
+            }
+        });
+
+        document.getElementById('confirmDeleteBtn').addEventListener('click', async () => {
+            const bookIdToDelete = urlParams.get('Book_ID'); 
+
+            if (!bookIdToDelete) {
+                alert('No Book ID found for deletion.');
+                return;
+            }
+
+            try {
+                const response = await fetch('delete_book.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: `Book_ID=${bookIdToDelete}`
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    alert('Book Deleted!');
+                    window.location.href = 'Books.html';
+                } else {
+                    alert('Error deleting book: ' + (result.message || 'Unknown error.'));
+                    const deleteModal = bootstrap.Modal.getInstance(document.getElementById('DeleteBook'));
+                    deleteModal.hide();
+                }
+            } catch (error) {
+                console.error('Error during deletion:', error);
+                alert('An error occurred during deletion. Please try again.');
+                const deleteModal = bootstrap.Modal.getInstance(document.getElementById('DeleteBook'));
+                deleteModal.hide();
+            }
+        });
+
+    });
+</script>
+</body>
+</html>
